@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas</title>
+
+    <style>
+
+        @font-face{
+            font-family: "Determination";
+            src: url("./pixel_operator/PixelOperator-Bold.ttf") format("truetype");
+        }
+
+        body{
+           display: flex;
+           flex-direction: column;
+           justify-content: center;
+           align-items: center;
+           background-image: url("loginbackground.png");
+           background-repeat: no-repeat;
+           background-size: cover;
+           background-position: center;
+           background-color: black;
+        }
+
+        #profile-page{
+            margin-top: 10%;
+            height: 300px;
+            width: 300px;
+            background-color: pink;
+            display: flex;
+            flex-direction: column;
+            border: 10px outset plum;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 0px 0px 3px black;
+            text-align: center;
+            letter-spacing: 3px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #profile-close-button{
+            height: 30px;
+            width: 30px;
+            background-color: red;
+            border: 3px solid black;
+            position: inherit;
+            margin-top: -150px;
+            margin-left: -250px;
+            text-align: center;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+        #profile-close-button:active{
+            background-color: brown;
+            font-size: 25px;
+        }
+
+        #profile-picture{
+            height: 100px;
+            width: 100px;
+            background-color: plum;
+            border: 6px inset plum;
+        }
+        
+        #btnDeleteAccount{
+            width: 105px;
+            border: 3px solid black;
+            color: white;
+            background-color: maroon;
+            cursor: pointer;
+            text-shadow: 0px 0px 5px white;
+            transition: box-shadow, 0.5s, text-shadow, 1s;
+        }
+        #btnDeleteAccount:hover{
+            box-shadow: 0px 0px 10px red;
+            text-shadow: 0px 0px 20px white;
+        }
+
+
+        #loginForm{
+            display: flex;
+            margin-top: 10%;
+            height: 350px;
+            width: 500px;
+            background-color: black;
+            border: 3px inset white;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            font-family: "Determination";
+            letter-spacing: 3px;
+            color: white;
+        }
+
+        #logins{
+            margin-right: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #btnLogin{
+            width: 120px;
+            height: 50px;
+            font-family: "Determination";
+            cursor: pointer;
+            font-size: 2em;
+            border-radius: 5%;
+            border: 5px solid#FF7F27;
+            color: #FF7F27;
+            background-color: unset;
+        }
+
+        #btnLogin:hover{
+            border: 5px solid #FFFF00;
+            color: #FFFF00;
+        }
+
+        #btnGoRegister{
+            bottom: 10%;
+            width: 120px;
+            height: 50px;
+            font-family: "Determination";
+            cursor: pointer;
+            font-size: 1.5em;
+            border-radius: 5%;
+            border: 5px solid#FF7F27;
+            color: #FF7F27;
+            background-color: unset;
+        }
+        #btnGoRegister:hover{
+            border: 5px solid #FFFF00;
+            color: #FFFF00;
+        }
+
+        #logInBg{
+            background-image: url("logInBg.png");
+            height: 350px;
+            width: 232px;
+            background-repeat: no-repeat;
+            image-rendering: pixelated;
+        }
+
+        #btnContainer{
+            display: flex;
+            flex-direction: column;
+            row-gap: 7px;
+        }
+
+        /* register form */
+        #registerForm{
+            /* display: none; */
+            margin-top: 2%;
+            height: 500px;
+            width: 400px;
+            background-color: black;
+            border: 3px inset white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            font-family: "Determination";
+            color: white;
+        }
+
+        #btnRegister{
+            width: 120px;
+            height: 50px;
+            font-family: "Determination";
+            cursor: pointer;
+            font-size: 1.5em;
+            border-radius: 5%;
+            border: 5px solid#FF7F27;
+            color: #FF7F27;
+            background-color: unset;
+        }
+
+        #btnRegister:hover{
+            border: 5px solid #FFFF00;;
+            color: #FFFF00;
+        }
+
+        #btnGoLogin{
+            width: 120px;
+            height: 50px;
+            font-family: "Determination";
+            cursor: pointer;
+            font-size: 1.5em;
+            border-radius: 5%;
+            border: 5px solid#FF7F27;
+            color: #FF7F27;
+            background-color: unset;
+        }
+
+        #btnGoLogin:hover{
+            border: 5px solid #FFFF00;
+            color: #FFFF00;
+        }
+
+        #selectRole{
+            width: 120px;
+            height: 30px;
+            font-family: "Determination";
+            color:#FF7F27;
+            background-color: unset;
+            border: 3px solid #FF7F27;
+        }
+        
+        #selectRole:hover{
+            border: 3px solid #FFFF00;
+            color: #FFFF00;
+        }
+
+        #selectRole option{
+            background-color: black;
+        }
+
+        #credentials{
+            margin-top: 10%;
+            height: 300px;
+            width: 500px;
+            background-color: black;
+            border: 5px inset white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: "Determination";
+            text-align: center;
+        }
+        #credentials2{
+            margin-top: 10%;
+            height: 300px;
+            width: 500px;
+            background-color: black;
+            border: 5px inset white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: "Determination";
+            text-align: center;
+        }
+
+        #closeButton1{
+            font-family: "Determination";
+            height: 30px;
+            width: 30px;
+            background-color: red;
+            border: 3px solid black;
+            position: absolute;
+            margin-top: -270px;
+            margin-left: -470px;
+            text-align: center;
+            font-size: 20px;
+            color: white;
+            cursor: pointer;
+        }
+
+        #credentials3{
+            margin-top: 10%;
+            height: 350px;
+            width: 500px;
+            background-color: black;
+            border: 5px inset white;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            font-family: "Determination";
+            text-align: center;
+        }
+
+        #requirements{
+            margin-bottom: 16%;
+            display: flex;
+            flex-direction: column;
+            font-family: "Determination";
+            color: white;
+            text-align: start;
+        }
+
+        #dialogue{
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 410px;
+            left: 520px;
+            width: 493px;
+            height: 100px;
+            background-color: unset;
+            border: 3px solid white;
+            font-family: "Determination";
+        }
+
+        #response-container{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        #response1{
+            display: flex;
+            flex-direction: row;
+            gap: 3%;
+        }
+
+        #btnThanks{
+            background-color: unset;
+            height: 50px;
+            width: 120px;
+            font-family: "Determination";
+            color: white;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        #response2{
+            display: flex;
+            flex-direction: row;
+            gap: 3%;
+        }
+
+        #btnCocky{
+            background-color: unset;
+            height: 50px;
+            width: 120px;
+            font-family: "Determination";
+            color: white;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+        
+        #choice1{
+            display: none;
+        }
+
+        #choice2{
+            display: none;
+        }
+
+        #response1:hover #choice1{
+            display: block;
+        }
+        #response2:hover #choice2{
+            display: block;
+        }
+
+        #menu{
+            height: 300px;
+            width: 200px;
+            background-color: black;
+            border: 5px solid white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        #item1{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+        #item1:hover #pointer1{
+            display: block;
+        }
+
+        #notifications{
+            text-align: center;
+            align-items: center;
+            height: 50px;
+            width: 60px;
+            cursor: pointer;
+            background-color: unset;
+            box-shadow: 0px 3px 5px black;
+            color: white;
+            font-family: "Determination";
+            font-size: 2em;
+        }
+
+        #item2{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+        #item2:hover #pointer2{
+            display: block;
+        }
+
+        #profile{
+            text-align: center;
+            align-items: center;
+            height: 50px;
+            width: 60px;
+            cursor: pointer;
+            background-color: unset;
+            box-shadow: 0px 3px 5px black;
+            color: white;
+            font-family: "Determination";
+            font-size: 2em;
+        }
+
+        #item3{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+        #item3:hover #pointer3{
+            display: block;
+        }
+
+        #btn-logout{
+            text-align: center;
+            align-items: center;
+            height: 50px;
+            width: 60px;
+            cursor: pointer;
+            background-color: unset;
+            box-shadow: 0px 3px 5px black;
+            color: white;
+            font-family: "Determination";
+            font-size: 2em;
+        }
+
+        #pointer1{
+            display: none;
+        }
+        #pointer2{
+            display: none;
+        }
+        #pointer3{
+            display: none;
+        }
+
+        #farewell{
+            height: 300px;
+            width: 500px;
+            background-color: black;
+            border: 5px solid white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            font-family: "Determination";
+            color: white;
+        }
+
+        #farewellOptions{
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 20%;
+        }
+
+        #btnDelete{
+            width: 120px;
+            height: 50px;
+            font-family: "Determination";
+            cursor: pointer;
+            font-size: 2em;
+            border-radius: 5%;
+            border: 5px solid#FF7F27;
+            color: #FF7F27;
+            background-color: unset;
+        }
+        #btnDelete:hover{
+            border: 5px solid #FFFF00;
+            color: #FFFF00;
+        }
+        #btnCancel{
+            width: 120px;
+            height: 50px;
+            font-family: "Determination";
+            cursor: pointer;
+            font-size: 2em;
+            border-radius: 5%;
+            border: 5px solid#FF7F27;
+            color: #FF7F27;
+            background-color: unset;
+        }
+        #btnCancel:hover{
+            border: 5px solid #FFFF00;
+            color: #FFFF00;
+        }
+
+        #deleteMsg{
+            height: 300px;
+            width: 500px;
+            background-color: black;
+            border: 5px solid white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: center;
+            font-family: "Determination";
+            color: white;
+        }
+        #frame{
+            margin-top: 5%;
+            height: 200px;
+            width: 215px;
+            background-image: url("goodbye.gif");
+        }
+        #btnBye{
+            width: 120px;
+            height: 60px;
+            font-family: "Determination";
+            color:#FF7F27;
+            background-color: unset;
+            border: 5px solid #FF7F27;
+            cursor: pointer;
+            font-size: 3em;
+        }
+        #btnBye:hover{
+            border: 5px solid #FFFF00;
+            color: #FFFF00;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id = "deleteMsg">
+        <div id = "frame"></div>
+        <p>msg</p>
+        <button id = "btnBye">FLEE</button>
+    </div>
+
+    <!-- <div id = "farewell">
+        <p>*Are you sure you want to <span style = "color: red;">DELETE</span> your account?</p>
+        <div id = "farewellOptions">
+            <button id = "btnDelete">DELETE</button>
+            <button id = "btnCancel">CANCEL</button>
+        </div>
+    </div> -->
+
+   
+    <!-- <div id = "menu">
+        <div id = "item1">
+            <img src = "pointer.png" id = "pointer1" style = "height: 20px; width: 30px; margin-right: 10%; margin-bottom: 13%;">
+            <div id = "notifications" style = "margin-right: 5%;">NOTIF</div>
+        </div>
+        <div id = "item2">
+            <img src = "pointer.png" id = "pointer2" style = "height: 20px; width: 30px; margin-right: 10%; margin-bottom: 13%;">
+            <div id = "profile" style = "margin-right: 30%;">PROFILE</div>
+        </div>
+        <div id = "item3">
+            <img src = "pointer.png" id = "pointer3" style = "height: 20px; width: 30px; margin-right: 10%; margin-bottom: 13%;">
+            <div id = "btn-logout" style = "margin-right: 5%;">LOGOUT</div>
+        </div>
+    </div> -->
+
+    <!-- <div id = "profile-page">
+        <div id = "profile-close-button">X</div>
+        <div id = "profile-picture">
+            <img src = "profile-picture.jpg" style = "height: 100px; width: 100px;">
+            <h2>You</h2>
+            <button id = "btnDeleteAccount">Delete Account</button>
+        </div>
+    </div> -->
+
+    <!-- <form id = "loginForm">
+        <div id = "logInBg">
+
+        </div>
+        <div id = "logins">
+            <label for = "txtName">Username: </label>
+            <br>
+            <input type = "text" id = "txtName" placeholder = "Justine">
+            <br>
+            <br>
+            <label for = "txtPassword">Password: </label>
+            <br>
+            <input type = "password" id = "txtPassword">
+            <br>
+            <br>
+            <div id = "btnContainer">
+                <button id = "btnLogin">LOG IN</button>
+                <button id = "btnGoRegister">REGISTER</button>
+            </div>
+        </div>
+     </form> -->
+
+     <!--register form-->
+     <!-- <form id = "registerForm">
+        <label for="txtUser">Username: </label>
+        <br>
+        <input type = "text" id = "txtUser" placeholder="Carlo">
+        <br>
+        <br>
+        <label for="txtEmail">Email Address: </label>
+        <br>
+        <input type = "email" id = "txtEmail" placeholder = "j@gmail.com">
+        <br>
+        <br>
+        <label for="txtPass">Password: </label>
+        <br>
+        <input type = "password" id = "txtPass">
+        <br>
+        <br>
+        <label for="selectRole">Account Type: </label>
+        <br>
+        <select id = "selectRole">
+            <option value = "ADMIN">Admin</option>
+            <option value = "STAFF">Staff</option>
+            <option value = "SUPPLIER">Supplier</option>
+        </select>
+        <br>
+        <br>
+        <div id = "btnContainer">
+            <button id = "btnRegister">Register</button>
+            <button id = "btnGoLogin">Go Log in</button>
+        <div id = "btnContainer"></div>
+     </form> -->
+     <!-- <div id = "credentials">
+        <button id = "closeButton1">X</button>
+        <img src = "guide.png" style = "height: 200px; width: 200px">
+        <h2 style = "color: white;">Make sure to enter your <span style = "color: yellow;">Username</span> and <span style = "color: yellow;">Password</span>.</h2>
+     </div>
+     <br>
+     <br>
+     <div id = "credentials2">
+        <button id = "closeButton1">X</button>
+        <img src = "guide2.png" style = "height: 200px; width: 200px; margin-right: 2%;">
+        <h2 style = "color: white;">Oh no! Account not found. Please check your credentials!</h2>
+     </div> -->
+    <!-- <div id = "credentials3">
+        <img src = "guide3.png" style = "margin-bottom: 6%; margin-right: 5%;">
+        <div id = "requirements">
+            <h3>*Unique Username</h3>
+            <h3>*Valid Email Address</h3>
+            <h3>*Password length is greater than or equal to 8</h3>
+            <h3>*All Fields are not empty</h3>
+            <div id = "dialogue">
+                <p style = "margin-left: 1%;">*Heya, I-I just wanted to let ya know about the <span style = "color: yellow;">requirements!</span></p>
+                <div id = "response-container">
+                    <div id = "response1">
+                        <img src = "pointer.png"  id = "choice1" style = "height: 20px; width: 30px; margin-top: 10%;">
+                        <button id = "btnThanks">Thanks!</button>
+                    </div>
+                    <div id = "response2">
+                        <img src = "pointer.png"  id = "choice2" style = "height: 20px; width: 30px; margin-top: 10%;">
+                        <button id = "btnCocky">I know that!</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> -->
+</body>
+</html>
